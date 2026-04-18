@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofStack — Employer-Defined Proof Standards</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: LANDING
+     ════════════════════════════════════════════════════════ -->
+<div id="view-landing" class="view active">
+  <nav class="nav">
+    <div class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>ProofStack</span>
+    </div>
+  </nav>
+
+  <div class="landing-center">
+    <div class="landing-content">
+      <div class="section-label fade-in" style="margin-bottom:16px">Employer-defined proof standards</div>
+
+      <h1 class="serif landing-title fade-in fade-d2">
+        The resume is broken.<br/>Replace it with proof.
+      </h1>
+
+      <p class="landing-subtitle fade-in fade-d3">
+        Employers define exactly what proof they'll accept. Candidates submit real work. AI verifies the match. No GPA. No pedigree. Just evidence.
+      </p>
+
+      <div class="landing-actions fade-in fade-d4">
+        <button class="btn btn-primary btn-lg" id="btn-employer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          <span>Create a Proof Brief</span>
+        </button>
+        <button class="btn btn-secondary btn-lg" id="btn-candidate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Submit as Candidate</span>
+        </button>
+      </div>
+
+      <div class="landing-steps fade-in fade-d6">
+        <div class="landing-step">
+          <div class="criterion-num">1</div>
+          <h4>Define</h4>
+          <p>Employers set criteria, evidence types, and rubrics</p>
+        </div>
+        <div class="landing-step">
+          <div class="criterion-num">2</div>
+          <h4>Submit</h4>
+          <p>Candidates upload real work artifacts</p>
+        </div>
+        <div class="landing-step">
+          <div class="criterion-num">3</div>
+          <h4>Verify</h4>
+          <p>AI evaluates and produces a ProofCard</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: BRIEF CHAT — Conversational Proof Brief Generator
+     Powered by Ara agent + ElevenLabs voice I/O
+     ════════════════════════════════════════════════════════ -->
+<div id="view-brief-chat" class="view">
+  <nav class="nav">
+    <div class="nav-left">
+      <button class="btn btn-ghost" id="btn-back-brief-chat" style="padding:6px 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>ProofStack</span>
+      </div>
+    </div>
+    <div class="section-label">Employer · Talk to the agent</div>
+  </nav>
+
+  <div class="brief-chat-container">
+    <!-- Left: Chat transcript -->
+    <div class="brief-chat-main">
+      <div class="brief-chat-header">
+        <div class="brief-chat-title-row">
+          <div class="ara-logo-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <div>
+            <div class="brief-chat-title">Proof Brief Agent <span class="ara-powered">on Ara</span></div>
+            <div class="brief-chat-sub" id="brief-chat-status">Ready — say or type who you're hiring for</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="btn-brief-to-form" type="button" style="font-size:12px">
+          Prefer to type? Use the form →
+        </button>
+      </div>
+
+      <div class="brief-chat-transcript" id="brief-chat-transcript">
+        <div class="brief-chat-welcome">
+          <p class="brief-chat-welcome-lead">Hi — I'm your ProofStack brief agent.</p>
+          <p>Tell me who you're hiring for and I'll draft 3 proof criteria you can ship in minutes. Try:</p>
+          <ul>
+            <li>"I need a backend engineer with 2-3 years for our payments team at Acme."</li>
+            <li>"Associate PM at a seed-stage AI startup — strong at tradeoff reasoning."</li>
+            <li>"Make criterion 2 stricter on measurable outcomes."</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="brief-chat-input-row">
+        <button class="brief-chat-mic" id="btn-brief-mic" type="button" title="Hold to record">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        </button>
+        <textarea class="brief-chat-input" id="brief-chat-input" rows="1" placeholder="Type your message, or click the mic to speak…"></textarea>
+        <button class="btn btn-primary brief-chat-send" id="btn-brief-send" type="button">
+          Send
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <div class="brief-chat-hints" id="brief-chat-hints">
+        <span id="brief-voice-badge" class="brief-hint-pill">Voice: checking…</span>
+        <span id="brief-agent-badge" class="brief-hint-pill">Agent: checking…</span>
+      </div>
+    </div>
+
+    <!-- Right: Live draft -->
+    <aside class="brief-draft-pane">
+      <div class="section-label" style="margin-bottom:8px">Live Draft</div>
+      <div class="brief-draft-meta">
+        <div class="brief-draft-role"><span id="draft-role" class="draft-empty">— role —</span></div>
+        <div class="brief-draft-company"><span id="draft-company" class="draft-empty">— company —</span></div>
+      </div>
+      <div class="divider" style="margin:16px 0"></div>
+      <div id="draft-criteria-list"></div>
+      <button class="btn btn-primary btn-lg brief-publish-btn" id="btn-brief-publish" disabled>
+        Approve &amp; Publish
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+      <p class="brief-publish-hint" id="brief-publish-hint">The agent will enable this when you approve.</p>
+    </aside>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: EMPLOYER — Proof Brief Creator (manual form fallback)
+     ════════════════════════════════════════════════════════ -->
+<div id="view-employer" class="view">
+  <nav class="nav">
+    <div class="nav-left">
+      <button class="btn btn-ghost" id="btn-back-employer" style="padding:6px 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>ProofStack</span>
+      </div>
+    </div>
+    <div class="section-label">Employer</div>
+  </nav>
+
+  <div class="container pt-40 pb-60">
+    <div class="fade-in">
+      <div class="employer-header">
+        <h2 class="serif">Create Proof Brief</h2>
+        <button class="btn btn-ghost" id="btn-load-example" style="font-size:13px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          Load example
+        </button>
+      </div>
+      <p style="font-size:14px; color:var(--text-secondary); line-height:1.5; margin-bottom:32px;">
+        Define exactly what proof you'll accept for this role. Candidates will submit evidence against each criterion.
+      </p>
+    </div>
+
+    <div id="employer-form">
+      <div class="grid-2 mb-32 fade-in fade-d2">
+        <div>
+          <label class="label">Role title</label>
+          <input class="input" id="employer-role" placeholder="e.g. Associate Product Manager" />
+        </div>
+        <div>
+          <label class="label">Company</label>
+          <input class="input" id="employer-company" placeholder="e.g. Acme Corp" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-label mb-16 fade-in fade-d3">Proof Criteria (3 required)</div>
+
+      <!-- Criterion 1 -->
+      <div class="criterion-card fade-in fade-d4">
+        <div class="criterion-header">
+          <div class="criterion-num">1</div>
+          <span style="font-size:14px; font-weight:500">Criterion 1</span>
+        </div>
+        <div class="criterion-fields">
+          <div>
+            <label class="label">Skill</label>
+            <input class="input" id="c0-skill" placeholder="e.g. Product decision-making under constraint" />
+          </div>
+          <div>
+            <label class="label">Accepted evidence</label>
+            <input class="input" id="c0-evidence" placeholder="e.g. A written PRD, a Loom walkthrough, or a shipped feature" />
+          </div>
+          <div>
+            <label class="label">Pass/fail rubric</label>
+            <textarea class="textarea" id="c0-rubric" placeholder="e.g. Must show tradeoff reasoning and a measurable outcome" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterion 2 -->
+      <div class="criterion-card fade-in fade-d5">
+        <div class="criterion-header">
+          <div class="criterion-num">2</div>
+          <span style="font-size:14px; font-weight:500">Criterion 2</span>
+        </div>
+        <div class="criterion-fields">
+          <div>
+            <label class="label">Skill</label>
+            <input class="input" id="c1-skill" placeholder="e.g. Cross-functional communication" />
+          </div>
+          <div>
+            <label class="label">Accepted evidence</label>
+            <input class="input" id="c1-evidence" placeholder="e.g. A stakeholder update or engineering handoff spec" />
+          </div>
+          <div>
+            <label class="label">Pass/fail rubric</label>
+            <textarea class="textarea" id="c1-rubric" placeholder="e.g. Must demonstrate synthesis of multiple team inputs" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterion 3 -->
+      <div class="criterion-card fade-in fade-d6">
+        <div class="criterion-header">
+          <div class="criterion-num">3</div>
+          <span style="font-size:14px; font-weight:500">Criterion 3</span>
+        </div>
+        <div class="criterion-fields">
+          <div>
+            <label class="label">Skill</label>
+            <input class="input" id="c2-skill" placeholder="e.g. Data-informed prioritization" />
+          </div>
+          <div>
+            <label class="label">Accepted evidence</label>
+            <input class="input" id="c2-evidence" placeholder="e.g. A prioritization framework or competing feature analysis" />
+          </div>
+          <div>
+            <label class="label">Pass/fail rubric</label>
+            <textarea class="textarea" id="c2-rubric" placeholder="e.g. Must reference quantitative signals in the rationale" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-end fade-in fade-d7">
+      <button class="btn btn-primary" id="btn-publish" disabled>
+        Publish Proof Brief
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: CANDIDATE — Evidence Submission
+     ════════════════════════════════════════════════════════ -->
+<div id="view-candidate" class="view">
+  <nav class="nav">
+    <div class="nav-left">
+      <button class="btn btn-ghost" id="btn-back-candidate" style="padding:6px 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>ProofStack</span>
+      </div>
+    </div>
+    <div class="section-label">Candidate</div>
+  </nav>
+
+  <div class="container pt-40 pb-60">
+    <div class="card card-alt brief-card fade-in">
+      <div class="section-label" style="margin-bottom:8px">Proof Brief</div>
+      <h2 class="serif" id="candidate-role"></h2>
+      <p class="company" id="candidate-company"></p>
+    </div>
+
+    <!-- Ara GitHub Harvester Panel -->
+    <div id="ara-panel" class="card ara-panel fade-in hidden">
+      <div class="ara-header">
+        <div class="ara-header-left">
+          <div class="ara-logo-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div>
+            <div class="ara-title">Connect GitHub <span class="ara-powered">via Ara</span></div>
+            <div class="ara-sub">Auto-harvest README, commits, PRs & issues → mapped to each criterion</div>
+          </div>
+        </div>
+        <span id="ara-status-pill" class="ara-pill">Ready</span>
+      </div>
+
+      <div class="ara-grid">
+        <div>
+          <label class="label">GitHub username</label>
+          <input class="input" id="ara-username" placeholder="e.g. torvalds" autocomplete="off" />
+        </div>
+        <div>
+          <label class="label">Repository (owner/name)</label>
+          <input class="input" id="ara-repo" placeholder="e.g. torvalds/linux" autocomplete="off" />
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="label">GitHub Personal Access Token <span class="ara-hint">(fine-grained, read-only — optional for public repos)</span></label>
+        <input class="input" id="ara-pat" type="password" placeholder="github_pat_..." autocomplete="off" />
+      </div>
+
+      <div class="ara-actions">
+        <button class="btn btn-primary" id="btn-ara-harvest">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/><polyline points="21 4 21 12 13 12"/></svg>
+          <span id="btn-ara-harvest-label">Harvest evidence</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-ara-clear" type="button">Clear fields</button>
+      </div>
+
+      <div id="ara-feedback" class="ara-feedback hidden"></div>
+    </div>
+
+    <div id="candidate-criteria">
+      <!-- Dynamically populated by JS -->
+    </div>
+
+    <div class="flex-end fade-in fade-d7">
+      <button class="btn btn-primary btn-lg" id="btn-submit-eval" disabled>
+        Submit for Evaluation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+    <p id="candidate-hint" class="text-right mt-8" style="font-size:12px; color:var(--text-tertiary);">
+      Each criterion requires at least 20 characters of evidence text
+    </p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: EVALUATING
+     ════════════════════════════════════════════════════════ -->
+<div id="view-evaluating" class="view">
+  <nav class="nav">
+    <div class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>ProofStack</span>
+    </div>
+    <div class="section-label">Evaluating</div>
+  </nav>
+
+  <div class="eval-center">
+    <div class="eval-content">
+      <div class="spinner"></div>
+      <h2 class="serif">Evaluating Evidence</h2>
+      <p class="eval-subtitle">Verifying <span id="eval-count">3</span> criteria against submitted artifacts...</p>
+      <div class="eval-criteria" id="eval-criteria-list">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     VIEW: PROOFCARD
+     ════════════════════════════════════════════════════════ -->
+<div id="view-proofcard" class="view">
+  <nav class="nav">
+    <div class="nav-left">
+      <button class="btn btn-ghost" id="btn-back-proofcard" style="padding:6px 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>ProofStack</span>
+      </div>
+    </div>
+    <div class="section-label">ProofCard</div>
+  </nav>
+
+  <div class="container pt-40 pb-60">
+    <div class="card proofcard-header fade-in">
+      <div class="section-label" style="margin-bottom:12px">ProofCard</div>
+      <h2 class="serif" id="pc-role"></h2>
+      <p class="company" id="pc-company"></p>
+      <div id="pc-score" class="proofcard-score all-pass">
+        <span>3/3 criteria passed</span>
+      </div>
+    </div>
+
+    <div id="pc-verdicts">
+      <!-- Dynamically populated -->
+    </div>
+
+    <div class="proofcard-footer fade-in fade-d8">
+      <p>Verified by ProofStack · AI-evaluated against employer-defined standards</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── Scripts ── -->
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>
